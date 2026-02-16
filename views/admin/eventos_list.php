@@ -130,23 +130,23 @@
                     <p class="mb-0 text-muted">Administra los eventos del sistema</p>
                 </div>
                 <div class="admin-menu d-flex flex-wrap mt-3 mt-md-0">
-                    <a href="../public/index.php?action=admin_dashboard" class="btn btn-outline-primary btn-sm me-2 mb-2">
+                    <a href="index.php?action=admin_dashboard" class="btn btn-outline-primary btn-sm me-2 mb-2">
                         <i class="bi bi-speedometer2 me-1"></i>Dashboard
                     </a>
-                    <a href="../public/index.php?action=admin_usuarios_list" class="btn btn-outline-primary btn-sm me-2 mb-2">
+                    <a href="index.php?action=admin_usuarios_list" class="btn btn-outline-primary btn-sm me-2 mb-2">
                         <i class="bi bi-people-fill me-1"></i>Usuarios
                     </a>
-                    <a href="../public/index.php?action=admin_eventos_list" class="btn btn-outline-primary btn-sm me-2 mb-2">
+                    <a href="index.php?action=admin_eventos_list" class="btn btn-outline-primary btn-sm me-2 mb-2">
                         <i class="bi bi-calendar-event me-1"></i>Eventos
                     </a>
-                    <a href="../public/index.php?action=logout" class="btn btn-danger btn-sm me-2 mb-2">
+                    <a href="index.php?action=logout" class="btn btn-danger btn-sm me-2 mb-2">
                         <i class="bi bi-box-arrow-right me-1"></i>Salir
                     </a>
                 </div>
             </div>
             
             <div class="d-flex justify-content-between align-items-center mb-3">
-                <a href="../public/index.php?action=admin_evento_form" class="btn btn-success">
+                <a href="index.php?action=admin_evento_form" class="btn btn-success">
                     <i class="bi bi-plus-circle-fill me-1"></i>Crear Nuevo Evento
                 </a>
                 <div class="text-muted">
@@ -230,12 +230,12 @@
                                         </div>
                                     </td>
                                     <td class="action-buttons">
-                                        <a href="../public/index.php?action=admin_evento_form&id=<?php echo htmlspecialchars($evento['id_evento']); ?>" 
+                                        <a href="index.php?action=admin_evento_form&id=<?php echo htmlspecialchars($evento['id_evento']); ?>" 
                                            class="btn btn-sm btn-outline-primary" 
                                            title="Editar evento">
                                             <i class="bi bi-pencil-fill"></i>
                                         </a>
-                                        <a href="../public/index.php?action=admin_eliminar_evento&id=<?php echo htmlspecialchars($evento['id_evento']); ?>" 
+                                        <a href="index.php?action=admin_eliminar_evento&id=<?php echo htmlspecialchars($evento['id_evento']); ?>" 
                                            class="btn btn-sm btn-outline-danger" 
                                            title="Eliminar evento"
                                            onclick="return confirm('¿Estás seguro de que quieres eliminar este evento?');">
@@ -251,7 +251,7 @@
                                         <i class="bi bi-calendar-x"></i>
                                         <h3 class="h5 text-gray-800 mb-2">No hay eventos registrados</h3>
                                         <p class="text-muted">No se encontraron eventos en la base de datos.</p>
-                                        <a href="../public/index.php?action=admin_evento_form" class="btn btn-primary mt-2">
+                                        <a href="index.php?action=admin_evento_form" class="btn btn-primary mt-2">
                                             <i class="bi bi-plus-circle-fill me-1"></i>Crear Primer Evento
                                         </a>
                                     </div>

@@ -140,29 +140,29 @@
                     <p class="mb-0 text-muted">Administra los usuarios registrados en el sistema</p>
                 </div>
                 <div class="admin-menu d-flex flex-wrap mt-3 mt-md-0">
-                    <a href="../public/index.php?action=admin_dashboard" class="btn btn-outline-primary btn-sm me-2 mb-2">
+                    <a href="index.php?action=admin_dashboard" class="btn btn-outline-primary btn-sm me-2 mb-2">
                         <i class="bi bi-speedometer2 me-1"></i>Dashboard
                     </a>
-                    <a href="../public/index.php?action=admin_usuarios_list" class="btn btn-outline-primary btn-sm me-2 mb-2">
+                    <a href="index.php?action=admin_usuarios_list" class="btn btn-outline-primary btn-sm me-2 mb-2">
                         <i class="bi bi-people-fill me-1"></i>Usuarios
                     </a>
-                    <a href="../public/index.php?action=admin_eventos_list" class="btn btn-outline-primary btn-sm me-2 mb-2">
+                    <a href="index.php?action=admin_eventos_list" class="btn btn-outline-primary btn-sm me-2 mb-2">
                         <i class="bi bi-calendar-event me-1"></i>Eventos
                     </a>
-                    <a href="../public/index.php?action=logout" class="btn btn-danger btn-sm me-2 mb-2">
+                    <a href="index.php?action=logout" class="btn btn-danger btn-sm me-2 mb-2">
                         <i class="bi bi-box-arrow-right me-1"></i>Salir
                     </a>
                 </div>
             </div>
             
-            <form action="../public/index.php" method="GET" class="mb-4">
+            <form action="index.php" method="GET" class="mb-4">
                 <input type="hidden" name="action" value="admin_usuarios_list"> <div class="input-group">
                     <input type="text" class="form-control" placeholder="Buscar usuario por nombre, correo, ID..." name="search" value="<?php echo htmlspecialchars($search_query ?? ''); ?>">
                     <button class="btn btn-primary" type="submit">
                         <i class="bi bi-search"></i> Buscar
                     </button>
                     <?php if (!empty($search_query)): ?>
-                        <a href="../public/index.php?action=admin_usuarios_list" class="btn btn-outline-secondary">
+                        <a href="index.php?action=admin_usuarios_list" class="btn btn-outline-secondary">
                             <i class="bi bi-x-lg"></i> Limpiar
                         </a>
                     <?php endif; ?>
@@ -262,7 +262,7 @@
                     const isChecked = this.checked; 
                     const row = this.closest('tr'); 
 
-                    fetch('../public/index.php?action=admin_update_asistencia', {
+                    fetch('index.php?action=admin_update_asistencia', {
                         method: 'POST',
                         headers: {
                             'Content-Type': 'application/x-www-form-urlencoded',

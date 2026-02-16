@@ -121,7 +121,8 @@ class AdminController {
     // MODIFICADO: Ahora el método puede recibir un parámetro de búsqueda
     public function mostrarListaUsuarios() {
         // Obtener el término de búsqueda de la URL (si existe)
-        $search_query = $_GET['search'] ?? null; 
+        // $search_query = $_GET['search'] ?? null;  v8.1 --> abajo v8.3
+        $search_query = $_GET['search'] ?? '';
         $search_query = trim($search_query); // Limpiar espacios
 
         // Pasar el término de búsqueda al modelo

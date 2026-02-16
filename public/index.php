@@ -22,27 +22,29 @@ $adminController = new AdminController($pdo);
 
 // --- LÓGICA DE RESTRICCIÓN DE ACCESO PÚBLICO (REGISTRO/LOGIN) PARA NO-ADMINS ---
 // Definir las acciones que deben ser accesibles solo para administradores (o redirigir a 'cerrado' para otros)
-$restricted_public_auth_actions = [
-    'register',         // Procesar el POST de registro
-    'login',            // Procesar el POST de login
-    'show_register_form', // Mostrar el formulario de registro
-    'show_login_form'     // Mostrar el formulario de login
-];
+// $restricted_public_auth_actions = [
+//     'register',         // Procesar el POST de registro
+//     'login',            // Procesar el POST de login
+//     'show_register_form', // Mostrar el formulario de registro
+//     'show_login_form'     // Mostrar el formulario de login
+// ];
 
 // Si la acción actual está en la lista de acciones restringidas PARA NO-ADMINS
-if (in_array($action, $restricted_public_auth_actions)) {
-    // Si el usuario NO ha iniciado sesión O si ha iniciado sesión pero NO es un admin
-    if (!isset($_SESSION['loggedin']) || $_SESSION['rol'] !== 'admin') {
-        // Si es una petición AJAX (solo 'register' POST usa AJAX aquí), devuelve un JSON de error
-        if (isset($_GET['ajax']) && $_GET['ajax'] == 1 && $action === 'register') { 
-             echo json_encode(['success' => false, 'message' => 'El registro está cerrado para usuarios no administradores.']);
-             exit();
-        } else { // Para peticiones normales (GET o POST sin AJAX), redirige a la página de registro cerrado
-            header("Location: " . $_SERVER['PHP_SELF'] . "?action=registration_closed");
-            exit();
-        }
-    }
-}
+// if (in_array($action, $restricted_public_auth_actions)) {
+//     // Si el usuario NO ha iniciado sesión O si ha iniciado sesión pero NO es un admin
+//     if (!isset($_SESSION['loggedin']) || $_SESSION['rol'] !== 'admin') {
+//         // Si es una petición AJAX (solo 'register' POST usa AJAX aquí), devuelve un JSON de error
+//         if (isset($_GET['ajax']) && $_GET['ajax'] == 1 && $action === 'register') { 
+//              echo json_encode(['success' => false, 'message' => 'El registro está cerrado para usuarios no administradores.']);
+//              exit();
+//         } else { // Para peticiones normales (GET o POST sin AJAX), redirige a la página de registro cerrado
+//             header("Location: " . $_SERVER['PHP_SELF'] . "?action=registration_closed");
+//             // header("Location: " . $_SERVER['PHP_SELF'] . "?action=show_register_form");
+
+//             exit();
+//         }
+//     }
+// }
 // --- FIN LÓGICA DE RESTRICCIÓN ---
 
 
@@ -97,8 +99,9 @@ switch ($action) {
                 exit();
             }
         } else { // Si es un GET, solo admins llegan aquí
-            header("Location: " . $_SERVER['PHP_SELF'] . "?action=show_register_form");
-            exit();
+            // header("Location: " . $_SERVER['PHP_SELF'] . "?action=show_register_form");
+            // exit();
+            require_once ROOT_PATH . '/views/registro.php';
         }
         break;
 
@@ -130,6 +133,15 @@ switch ($action) {
 
     case 'registration_closed': // <-- NUEVA ACCIÓN para la pantalla de agradecimiento
         require_once ROOT_PATH . '/views/registration_closed.php';
+        break;
+
+    // Busca el bloque del switch y añade estos casos si no están:
+    case 'show_register_form':
+        require_once ROOT_PATH . '/views/registro.php';
+        break;
+
+    case 'show_login_form':
+        require_once ROOT_PATH . '/views/login.php';
         break;
 
     // --- ACCIONES DE USUARIO GENERAL (requieren login estándar, si no, redirige a login normal) ---
@@ -323,7 +335,8 @@ switch ($action) {
             exit();
         }
         // Si no está logueado, lo enviamos directamente a la página de registro cerrado
-        header("Location: " . $_SERVER['PHP_SELF'] . "?action=registration_closed");
+        // header("Location: " . $_SERVER['PHP_SELF'] . "?action=registration_closed");
+        header("Location: " . $_SERVER['PHP_SELF'] . "?action=show_register_form");
         exit();
         break;
 }

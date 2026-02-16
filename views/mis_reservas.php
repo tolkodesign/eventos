@@ -6,7 +6,7 @@
     <title>Mis Reservas</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link as="font" crossorigin="crossorigin" href="https://www.nike.com/static/ncss/5.0/dotcom/fonts/Nike-Futura.woff2" rel="preload" type="font/woff2">
-    <link rel="stylesheet" href="../public/css/styles.css">
+    <link rel="stylesheet" href="css/styles.css">
     <style>
         /* Tus estilos CSS personalizados */
         .reserva-container { max-width: 450px; margin: 50px auto; padding: 30px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); }
@@ -42,10 +42,10 @@
             <?php if (isset($_SESSION['loggedin'])): ?>
             <p class="mb-0">Bienvenido(a), <strong><?php echo htmlspecialchars($_SESSION['nombre'] ?? ''); ?></strong>!</p>
             <div>
-                <a href="../public/index.php?action=logout" class="btn btn-sm btn-danger">Cerrar Sesión</a>
+                <a href="index.php?action=logout" class="btn btn-sm btn-danger">Cerrar Sesión</a>
             </div>
             <?php else: ?>
-            <a href="../public/index.php?action=show_login_form">Iniciar Sesión</a>
+            <a href="index.php?action=show_login_form">Iniciar Sesión</a>
             <?php endif; ?>
         </div>
 
@@ -106,7 +106,7 @@
 
                                 <?php if ($reserva['estado'] !== 'cancelada'): ?>
                                     <div class="reserva-actions">
-                                        <a href="../public/index.php?action=cancelar_reserva&id=<?php echo htmlspecialchars($reserva['id_reservacion']); ?>" class="btn-cancelar" onclick="return confirm('¿Estás seguro de que quieres cancelar esta reservación? Esta acción es irreversible y liberará tu cupo.');">Cancelar Reservación</a>
+                                        <a href="index.php?action=cancelar_reserva&id=<?php echo htmlspecialchars($reserva['id_reservacion']); ?>" class="btn-cancelar" onclick="return confirm('¿Estás seguro de que quieres cancelar esta reservación? Esta acción es irreversible y liberará tu cupo.');">Cancelar Reservación</a>
                                     </div>
                                 <?php endif; ?> -->
                             </div>
@@ -114,7 +114,7 @@
                     <?php endforeach; ?>
                 </div> <?php endforeach; ?>
         <?php else: ?>
-            <p style="text-align: center;">Aún no tienes reservaciones. ¡<a href="../public/index.php?action=eventos">Reserva un evento</a>!</p>
+            <p style="text-align: center;">Aún no tienes reservaciones. ¡<a href="index.php?action=eventos">Reserva un evento</a>!</p>
         <?php endif; ?>
     </div>
     

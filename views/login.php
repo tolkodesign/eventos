@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Iniciar Sesión - Sistema de Reservas</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="../public/css/styles.css"> <!-- Asegúrate de que este archivo exista -->
+    <link rel="stylesheet" href="css/styles.css"> <!-- Asegúrate de que este archivo exista -->
     <style>
 
         .login-container { max-width: 400px; margin: 80px auto; padding: 30px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }

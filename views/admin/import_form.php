@@ -151,7 +151,7 @@
                 ?>
             <?php endif; ?>
 
-            <form action="../public/index.php?action=admin_import_events" method="POST" enctype="multipart/form-data" id="importForm">
+            <form action="index.php?action=admin_import_events" method="POST" enctype="multipart/form-data" id="importForm">
                 <div class="file-upload" id="fileUploadArea">
                     <i class="bi bi-cloud-arrow-up file-upload-icon"></i>
                     <label for="eventos_file" class="file-upload-label">
@@ -168,7 +168,7 @@
                 </div>
                 
                 <div class="text-center">
-                    <a href="../public/index.php?action=admin_dashboard" class="btn-back">
+                    <a href="index.php?action=admin_dashboard" class="btn-back">
                         <i class="bi bi-arrow-left me-1"></i>Volver al Dashboard
                     </a>
                 </div>

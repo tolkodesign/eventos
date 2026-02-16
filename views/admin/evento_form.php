@@ -125,7 +125,7 @@
                 <?php unset($_SESSION['admin_mensaje_form']); ?>
             <?php endif; ?>
 
-            <form action="../public/index.php?action=admin_guardar_evento" method="POST">
+            <form action="index.php?action=admin_guardar_evento" method="POST">
                 <?php if ($evento): ?>
                     <input type="hidden" name="id_evento" value="<?php echo htmlspecialchars($evento['id_evento']); ?>">
                 <?php endif; ?>
@@ -208,7 +208,7 @@
                 </div>
                 
                 <div class="text-center">
-                    <a href="../public/index.php?action=admin_eventos_list" class="btn-cancel">
+                    <a href="index.php?action=admin_eventos_list" class="btn-cancel">
                         <i class="bi bi-x-circle me-1"></i>Cancelar
                     </a>
                 </div>

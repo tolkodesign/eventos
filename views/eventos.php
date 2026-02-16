@@ -7,7 +7,7 @@
     <title>Selección de Eventos - Sistema de Reservas</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link as="font" crossorigin="crossorigin" href="https://www.nike.com/static/ncss/5.0/dotcom/fonts/Nike-Futura.woff2" rel="preload" type="font/woff2">
-    <link rel="stylesheet" href="../public/css/styles.css">
+    <link rel="stylesheet" href="css/styles.css">
     <style>
         /* Tus estilos CSS personalizados */
         .eventos-container {
@@ -94,11 +94,11 @@
             <?php if (isset($_SESSION['loggedin'])): ?>
             <p class="mb-0">Bienvenido(a), <strong><?php echo htmlspecialchars($_SESSION['nombre'] ?? ''); ?></strong>!</p>
             <div>
-                <!-- <a href="../public/index.php?action=mis_reservas" class="btn btn-sm btn-outline-primary me-2">Mis Reservas</a> -->
-                <a href="../public/index.php?action=logout" class="btn btn-sm btn-danger">Cerrar Sesión</a>
+                <!-- <a href="index.php?action=mis_reservas" class="btn btn-sm btn-outline-primary me-2">Mis Reservas</a> -->
+                <a href="index.php?action=logout" class="btn btn-sm btn-danger">Cerrar Sesión</a>
             </div>
             <?php else: ?>
-            <a href="../public/index.php?action=show_login_form">Iniciar Sesión</a>
+            <a href="index.php?action=show_login_form">Iniciar Sesión</a>
             <?php endif; ?>
         </div>
         
@@ -191,7 +191,7 @@
             }
         ?>
 
-        <form action="../public/index.php?action=reservar" method="POST">
+        <form action="index.php?action=reservar" method="POST">
             <div class="row">
                 <h2 class="mt-3 mb-5 text-center">Indispensables</h2>
                 <div class="col-md-12">
@@ -245,7 +245,7 @@
                                     <?php echo htmlspecialchars($evento['cupo_maximo']); ?>
                                 </span>
                             </p>
-                            <p class="card-text"><?php echo htmlspecialchars($evento['descripcion']); ?></p>
+                            <p class="card-text"><?php echo htmlspecialchars($evento['descripcion'] ?? ''); ?></p>
                         </div>
                     </div>
                 </div>

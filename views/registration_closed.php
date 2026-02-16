@@ -6,11 +6,11 @@
     <title>Registro Finalizado</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link as="font" crossorigin="crossorigin" href="https://www.nike.com/static/ncss/5.0/dotcom/fonts/Nike-Futura.woff2" rel="preload" type="font/woff2">
-    <link rel="stylesheet" href="../public/css/styles.css"> 
+    <link rel="stylesheet" href="css/styles.css"> 
     <style>
         /* Estilos específicos de esta página, sobreescribiendo si es necesario */
         body { 
-            /* Se asume que estos estilos ya están en ../public/css/styles.css y por lo tanto, no se repetirían aquí */
+            /* Se asume que estos estilos ya están en css/styles.css y por lo tanto, no se repetirían aquí */
             /* body { background: #fc3000; background-image: url('../img/back.png'); background-attachment: fixed; background-size: cover; background-position: center; background-repeat: repeat-y; } */
             
             display: flex; 

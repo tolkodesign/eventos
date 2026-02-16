@@ -22,7 +22,7 @@ class AuthController {
     // MODIFICADO: El método registrarUsuario ya no recibe $password
     // public function registrarUsuario($nombre, $apellidos, $telefono, $correo, $id_empleado, $acepta_contacto) { 
     // public function registrarUsuario($nombre, $apellidos, $telefono, $correo, $id_empleado) {
-    public function registrarUsuario($nombre, $apellidos, $correo, $id_empleado) {
+    public function registrarUsuario($nombre, $apellidos, $telefono, $correo, $id_empleado) {
         // --- Validaciones del lado del servidor (cruciales para la seguridad) ---
         // 1. Verificación de que los campos obligatorios no estén vacíos.
         // MODIFICADO: empty($password) ha sido eliminado de la validación

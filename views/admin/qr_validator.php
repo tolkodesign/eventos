@@ -31,13 +31,13 @@
         }
         ?>
 
-        <form class="validator-form" action="../public/index.php?action=admin_validar_qr" method="POST">
+        <form class="validator-form" action="index.php?action=admin_validar_qr" method="POST">
             <input type="text" name="qr_content" placeholder="Ej: GRUPO_RESERVACION_ID:1" required>
             <br>
             <button type="submit">Validar</button>
         </form>
 
-        <p style="margin-top: 20px;"><a href="../public/index.php?action=admin_dashboard">Volver al Dashboard</a></p>
+        <p style="margin-top: 20px;"><a href="index.php?action=admin_dashboard">Volver al Dashboard</a></p>
     </div>
 </body>
 </html>
